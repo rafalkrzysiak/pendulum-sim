@@ -38,7 +38,7 @@ for k in range(N - 1):
     w1, w2 = omega1[k], omega2[k]
 
     # Calculate angular accelerations using Lagrangian mechanics
-    # These are the equations of motion for a double pendulum
+    # Equations of motion for a double pendulum
 
     delta = t2 - t1
     den1 = (m1 + m2) * l1 - m2 * l1 * np.cos(delta) * np.cos(delta)
@@ -92,7 +92,7 @@ ke_text = ax.text(0.02, 0.86, '', transform=ax.transAxes, fontsize=10)
 pe_text = ax.text(0.02, 0.82, '', transform=ax.transAxes, fontsize=10)
 te_text = ax.text(0.02, 0.78, '', transform=ax.transAxes, fontsize=10, fontweight='bold')
 
-# For trace of second pendulum bob
+# Trace of second pendulum bob
 trace_x, trace_y = [], []
 
 def init():
@@ -108,12 +108,12 @@ def init():
     return line1, line2, trace, time_text, angle1_text, angle2_text, ke_text, pe_text, te_text
 
 def animate(i):
-    # Sample frames
+    # Frames
     frame = i * 2  # Adjust this to speed up/slow down
     if frame >= len(theta1):
         frame = len(theta1) - 1
 
-    # Calculate positions of both pendulum bobs
+    # Calculate positions of both pendulum masses
     x1 = l1 * np.sin(theta1[frame])
     y1 = -l1 * np.cos(theta1[frame])
 
@@ -124,7 +124,7 @@ def animate(i):
     line1.set_data([0, x1], [0, y1])
     line2.set_data([x1, x2], [y1, y2])
 
-    # Add to trace (trace the second bob)
+    # Add to trace (trace the second mass)
     trace_x.append(x2)
     trace_y.append(y2)
 
