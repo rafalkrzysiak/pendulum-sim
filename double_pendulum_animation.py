@@ -136,12 +136,12 @@ def animate(i):
     trace.set_data(trace_x, trace_y)
 
     # Calculate energies
-    # Kinetic energy of first bob
+    # Kinetic energy of first mass
     v1_x = l1 * omega1[frame] * np.cos(theta1[frame])
     v1_y = l1 * omega1[frame] * np.sin(theta1[frame])
     KE1 = 0.5 * m1 * (v1_x**2 + v1_y**2)
 
-    # Kinetic energy of second bob
+    # Kinetic energy of second mass
     v2_x = v1_x + l2 * omega2[frame] * np.cos(theta2[frame])
     v2_y = v1_y + l2 * omega2[frame] * np.sin(theta2[frame])
     KE2 = 0.5 * m2 * (v2_x**2 + v2_y**2)
